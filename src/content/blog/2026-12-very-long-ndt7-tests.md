@@ -100,7 +100,7 @@ Shorter-than-expected tests are relatively frequent for Malawi and
 Moldova. When we looked at the data, about one test in eight (6,742 of
 53,855) ended noticeably before the expected 10 seconds.
 
-My colleague [Roberto](https://www.measurementlab.net/people/roberto-dauria/) and I went looking for the reason, and we found
+My colleague [Roberto][roberto] and I went looking for the reason, and we found
 it in [our JavaScript implementation of NDT][ndt7-js], used by Giga
 Meter. A single 12-second timer covered finding a server, connecting,
 and running the test proper.
@@ -326,6 +326,7 @@ much unsent data can wait in the send buffer.
 [ndt7-js-111]: https://github.com/m-lab/ndt7-js/pull/111
 [ndt7-spec]: https://github.com/m-lab/ndt-server/blob/v0.26.1/spec/ndt7-protocol.md
 [pcaps]: https://www.measurementlab.net/kb/core-service-packet-headers/
+[roberto]: https://www.measurementlab.net/people/roberto-dauria/
 [support]: mailto:support@measurementlab.net
 [tcp-info-sidecar]: https://www.measurementlab.net/kb/core-service-tcp-info/
 [unicef]: https://www.unicef.org/
