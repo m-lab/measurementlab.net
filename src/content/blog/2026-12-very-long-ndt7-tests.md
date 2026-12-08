@@ -1,9 +1,9 @@
 ---
 permalink: 2026-12-very-long-ndt7-tests
-title: The Curious Case of the 100-second NDT Test
+title: The Curious Case of Very Long NDT Tests
 excerpt: >-
   Giga Meter data from Malawi and Moldova shows NDT download tests lasting
-  much less or much more than the expected ten seconds. We explain why short
+  much less or much more than the expected 10 seconds. We explain why short
   tests happened and how we fixed them, and what we learned so far about tests
   running for up to 100 seconds.
 authors:
@@ -16,12 +16,10 @@ categories:
   - Partnership
 publishedDate: 2026-12-04
 ---
-> **TL;DR:** Here are the technical takeaways from this post.
->
-> These observations are backed by client-side and server-side
-> data collected by, respectively, Giga and M-Lab for NDT download
-> tests run by Giga Meter in Malawi and Moldova between January
-> and July 2026.
+> **TL;DR:** These are the main technical takeaways from our analysis
+> of client-side (Giga Meter) and server-side (M-Lab) NDT data. They
+> are mostly relevant to ndt7-js integrators and to researchers and
+> data analysts working with NDT data.
 >
 > 1. If you are integrating ndt7-js, upgrade to version 0.1.5, which
 >    includes the fix ensuring tests do not run for less than 10
@@ -37,19 +35,21 @@ publishedDate: 2026-12-04
 >    seems to suggest two distinct causes:
 >
 >    *Q (queue)*, where a large queue builds up in the server's send
->    buffer that the bottleneck takes a long time to drain (maybe the
->    sender overestimates the path?).
+>    buffer, and the bottleneck takes a long time to drain it (maybe
+>    the sender overestimates the path capacity?).
 >
 >    *Z (zero-window)*, where we see zero-window samples, suggesting
 >    that the receiver (i.e. the client code) stops reading the socket (for
->    unknown reasons), so the send buffer's drain speed is slow.
+>    unknown reasons), so the send buffer drains slowly.
 >
-> Please [reach out to us][contact] if you experience (2) or (3) also
+> Please [reach out to us][contact] (or email
+> [support@measurementlab.net][support]) if you also experience (2) or (3)
 > in your ndt7-js integration, and/or if you have ideas regarding potential
 > root causes or how we could debug this issue.
 
-The [NDT][ndt] server stops sending after ten seconds and the client should
-give up a few seconds later. And yet, in the wild, there are download
+An [NDT][ndt] download test is [designed][ndt7-spec] to last about
+10 seconds: the server stops sending after 10 seconds, and the client
+should give up a few seconds later. And yet, in the wild, there are download
 tests running for as long as 100 seconds. If this sounds puzzling,
 you are not alone. I was confused too when I started investigating the
 duration of NDT speed tests as part of our [collaboration with Giga][cop].
@@ -77,14 +77,14 @@ this surfaces issues that we would otherwise be unaware of.
 
 One such issue is the one discussed in this blog post. The original
 puzzle was why test durations seen by the client varied so widely
-(between six and 100 seconds), when an NDT test is [specified][ndt7-spec]
+(between 6 and 100 seconds), when an NDT test is [specified][ndt7-spec]
 to run for approximately 10-12 seconds.
 
 This turned out to be two separate questions:
 
-1. Why are there tests shorter than ten seconds?
+1. Why are there tests shorter than 10 seconds?
 
-2. Why are there tests much longer than ten seconds?
+2. Why are there tests much longer than 10 seconds?
 
 To answer these questions, we focused on Giga Meter data from Malawi
 and Moldova, from January to July 2026. If you are curious about the
@@ -98,7 +98,7 @@ what caught my attention, and they take up the rest of this post.
 
 Shorter-than-expected tests are relatively frequent for Malawi and
 Moldova. When we looked at the data, about one test in eight (6,742 of
-53,855) ended noticeably before the expected ten seconds.
+53,855) ended noticeably before the expected 10 seconds.
 
 My colleague Roberto and I went looking for the reason, and we found
 it in [our JavaScript implementation of NDT][ndt7-js], used by Giga
@@ -109,8 +109,8 @@ This implementation choice made sense for keeping tests short, but it
 demonstrably hurts on high-latency paths. Imagine a satellite connection
 with 250 milliseconds of latency, where each message exchange with a
 remote server takes about half a second. Finding the right NDT server
-and connecting to it take about five seconds, so the test starts with
-only seven seconds left on the clock.
+and connecting to it take about 5 seconds, so the test starts with
+only 7 seconds left on the clock.
 
 On higher-latency paths, it gets worse, as illustrated by the first row of
 the following figure:
@@ -123,13 +123,13 @@ The fix, implemented in [m-lab/ndt7-js#111][ndt7-js-111] and shown in
 the second row of the figure, is to use two timeouts: one for the steps
 before the test and another one for the test itself. This way, our
 timer no longer cuts the test short. (Whether the test then stops at
-ten seconds sharp is another story, as we shall soon see.)
+10 seconds sharp is another story, as we shall soon see.)
 
 Giga Meter includes this fix starting from [version 2.0.4][giga-meter-2.0.4].
 
 The Go client did not need changes, since it already kept the two timeouts
 separate. The NDT specification, on the other hand, was ambiguous about when the
-ten seconds start, so we clarified it in [m-lab/ndt-server#426][ndt-server-426].
+10 seconds start, so we clarified it in [m-lab/ndt-server#426][ndt-server-426].
 
 ## A much longer section about very long tests
 
@@ -138,7 +138,7 @@ Longer-than-expected tests are less frequent. About one test in 40
 more than 16 seconds. The longest test ran for 100 seconds. It was a
 test from Malawi running at about 700 kbit/s, where the round-trip time
 (RTT; how long a message exchange takes) grew from 40 milliseconds to about
-ten seconds over the test duration.
+10 seconds over the test duration.
 
 This was really confusing: as we have seen, the NDT client used by Giga
 Meter has a 12-second timer, and this timer clearly works, since it cuts
@@ -176,19 +176,19 @@ after a given amount of time for each data source:
 
 ![Share of tests still running versus seconds since the test started,
 on a logarithmic scale, for the NDT server, the tcp-info sidecar, and
-Giga Meter. All three curves drop sharply around ten seconds. The
+Giga Meter. All three curves drop sharply around 10 seconds. The
 server curve ends at 15 seconds, while the sidecar and Giga Meter
 curves continue much longer, up to 207.7 and 100.7 seconds
 respectively.](../../assets/images/blog/2026-12-very-long-ndt7-tests/tier-durations.png)
 
 Here are the main takeaways from the figure:
 
-1. The NDT server stops sending after ten seconds and is done with
+1. The NDT server stops sending after 10 seconds and is done with
 every connection by 15 seconds, as designed.
 
 2. The tcp-info sidecar shows that some connections stay alive much
-longer: a few in a thousand are still alive after one minute, and
-the longest one lasted more than three minutes.
+longer: a few in a thousand are still alive after 1 minute, and
+the longest one lasted more than 3 minutes.
 
 3. Giga Meter shows a similar long tail, which ends with our
 100-second test.
@@ -326,5 +326,6 @@ much unsent data can wait in the send buffer.
 [ndt7-js-111]: https://github.com/m-lab/ndt7-js/pull/111
 [ndt7-spec]: https://github.com/m-lab/ndt-server/blob/v0.26.1/spec/ndt7-protocol.md
 [pcaps]: https://www.measurementlab.net/kb/core-service-packet-headers/
+[support]: mailto:support@measurementlab.net
 [tcp-info-sidecar]: https://www.measurementlab.net/kb/core-service-tcp-info/
 [unicef]: https://www.unicef.org/
