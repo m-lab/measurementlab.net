@@ -5,11 +5,15 @@ chapter: Tests
 chapterOrder: 3
 order: 7
 status: published
-description: What CIRS is, why M-Lab is introducing it, and how usage tiers, costs, and the pilot program work for integrators running tests above the standard rate limits.
-tags: [Node Operations, Data Access]
+description: >-
+  What CIRS is, why M-Lab is introducing it, and how usage tiers, costs, and the
+  pilot program work for integrators running tests above the standard rate
+  limits.
+tags:
+  - Node Operations
+  - Data Access
 difficulty: beginner
 ---
-
 The Client-Integration Registration Service (CIRS, pronounced "cheers") is an upcoming M-Lab feature that will require integrators running tests above certain usage thresholds to register a client name and obtain an API key. It is currently in pilot with a limited number of partners and is expected to launch into production by the end of 2026.
 
 ## What CIRS Does
@@ -29,8 +33,9 @@ CIRS makes it possible to distinguish integrator traffic from general public tra
 ## Usage Tiers and Costs
 
 | Tier | Who it's for | Cost |
-|---|---|---|
+| ------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
 | Unregistered | General public, individual users | Free |
+| Registered | Non-commercial integrations | Free |
 | Registered nonprofit / research | Nonprofit organizations, research institutions | Discounted rates and/or in-kind contribution agreements |
 | Registered commercial | Commercial integrators | Paid; preferential rates for early members and current sponsors |
 
@@ -48,4 +53,3 @@ M-Lab is currently piloting CIRS with a limited number of partners ahead of the 
 
 - [Integrating M-Lab Tests into Your Application](/kb/integrating-mlab-tests)
 - [FAQ: Test Rate Limits](/kb/test-rate-limits)
-
