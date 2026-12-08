@@ -31,7 +31,7 @@ publishedDate: 2026-12-04
 >    timer supposed to interrupt the test fires very late compared
 >    to its expected schedule.
 >
-> 3. The tcp-info signature associated with these very-long tests
+> 3. The tcp-info data associated with these very-long tests
 >    seems to suggest two distinct causes:
 >
 >    *Q (queue)*, where a large queue builds up in the server's send
@@ -55,7 +55,7 @@ you are not alone. I was confused too when I started investigating the
 duration of NDT speed tests as part of our [collaboration with Giga][cop].
 
 Some context first. [Giga][giga] is a partnership between [UNICEF][unicef]
-and [ITU][itu] to connect every school to the internet. As part of
+and [ITU][itu] to connect every school to the Internet. As part of
 this effort, Giga monitors schools' connection quality using a tool
 called [Giga Meter][giga-meter] that runs periodic NDT tests.
 
@@ -100,7 +100,7 @@ Shorter-than-expected tests are relatively frequent for Malawi and
 Moldova. When we looked at the data, about one test in eight (6,742 of
 53,855) ended noticeably before the expected 10 seconds.
 
-My colleague Roberto and I went looking for the reason, and we found
+My colleague [Roberto](https://www.measurementlab.net/people/roberto-dauria/) and I went looking for the reason, and we found
 it in [our JavaScript implementation of NDT][ndt7-js], used by Giga
 Meter. A single 12-second timer covered finding a server, connecting,
 and running the test proper.
