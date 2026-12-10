@@ -16,6 +16,8 @@ categories:
 publishedDate: 2024-03-18
 ---
 
+> **Update (December 2026):** This post describes the BYOS program as it was when published. BYOS nodes now run the `mlab-node` Debian package: see the [BYOS overview](/kb/byos-overview/) for current information.
+
 We've added a new, flexible set of options to expand and diversify our global fleet of measurement vantage points.
 ![Diagram of Infrastructure Options](../../assets/images/blog/2024-03-infrastructure/infra-options-diagram.png)
 
@@ -40,7 +42,7 @@ New vantage points can be managed by M-Lab or managed by their host. They can be
 | Minimal Site | Single server, managed by M-Lab | A lighter set of requirements for contributing physical, M-Lab managed servers | We are open to Trusted Testers in 2024 Q2 and plan to make this option generally available by 2024 Q3. |
 | Host Managed | Single server, running M-Lab software, managed by the host organization | Make it easy for those already managing servers to contribute to the platform | We are open to Trusted Testers in 2024 Q3 and plan to make this option generally available by 2024 Q4. |
 
-For a full overview of specifications, please see our [Contribute](https://www.measurementlab.net/contribute/#host-or-sponsor-an-m-lab-measurement-site) page.
+For a full overview of specifications, please see our [Contribute](https://www.measurementlab.net/contribute/) page.
 
 You can also [watch](https://youtu.be/Tm9Hmsv7jMA?feature=shared) and [review the slides](https://bit.ly/m-lab-community-call-2024-03) from our March 2024 Community Call, where we reviewed each option in detail.
 

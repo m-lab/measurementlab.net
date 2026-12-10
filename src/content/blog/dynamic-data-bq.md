@@ -20,6 +20,8 @@ categories:
 publishedDate: 2025-07-15
 ---
 
+> **Update (December 2026):** This post describes the BYOS program as it was when published. BYOS nodes now run the `mlab-node` Debian package: see the [BYOS overview](/kb/byos-overview/) for current information.
+
 A new dataset of ndt7 measurements is now available in BigQuery, offering access to measurements from a set of servers whose data had not been previously published.
 
 <div style="background-color: #E7F1FF; padding: 10px;">
