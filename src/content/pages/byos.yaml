@@ -80,13 +80,13 @@ sections:
           size: md
           text: How to Set up a BYOS Node
           href: /kb/byos-overview/
-      - title: Guide for Docker Compose
+      - title: Guide for the Debian Package
         color: supporting1
         icon: insights
         button:
           variant: supporting2
           size: md
-          text: "Instructions for Docker Compose "
+          text: Installation Instructions
           href: /kb/byos-overview/#software-deployment
   - type: partners
     background:

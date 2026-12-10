@@ -47,13 +47,13 @@ By default, clients are directed to the nearest M-Lab-managed server via the Loc
 
 **M-Lab-managed servers** — the default. No infrastructure work required. Your users are served by M-Lab's global network of servers at internet exchange facilities. Results appear in `ndt7_union` and `ndt7` BigQuery views.
 
-**Host-Managed servers (BYOS)** — your organization hosts an M-Lab node on your own infrastructure using Docker. This is well-suited to ISPs, IXPs, and large platforms that want measurements anchored to specific networks. Results appear in `ndt7_dynamic`. See [Running Your Own M-Lab Node: The BYOS Program](/kb/byos-overview) for hardware requirements and deployment steps.
+**Host-Managed servers (BYOS)** — your organization hosts an M-Lab node on your own infrastructure. This is well-suited to ISPs, IXPs, and large platforms that want measurements anchored to specific networks. Results appear in `ndt7_dynamic`. See [Running Your Own M-Lab Node: The BYOS Program](/kb/byos-overview) for hardware requirements and deployment steps.
 
 ## Contributing Infrastructure as a Community Partner
 
 M-Lab's measurement coverage depends on organizations that contribute servers and network capacity. Several models exist for infrastructure partners:
 
-- **BYOS nodes** — deploy a Docker-based M-Lab node on your servers. Used by ISPs, academic networks, and community broadband providers. All measurements from your node become open data.
+- **BYOS nodes** — deploy an M-Lab node on your servers. Used by ISPs, academic networks, and community broadband providers. All measurements from your node become open data.
 - **IXP hosting** — internet exchange points hosting M-Lab nodes provide measurement capacity to all member networks, making them a high-leverage contribution point.
 - **Research partnerships** — academic and research institutions can work with M-Lab to run additional experiments alongside NDT. New experiments go through M-Lab's Experiment Review Committee.
 
