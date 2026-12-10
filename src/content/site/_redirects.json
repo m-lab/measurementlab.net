@@ -71,6 +71,11 @@
       "status": 301
     },
     {
+      "from": "contribute/host-managed",
+      "to": "kb/byos-overview",
+      "status": 301
+    },
+    {
       "from": "faq",
       "to": "frequently-asked-questions",
       "status": 301

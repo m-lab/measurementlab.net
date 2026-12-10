@@ -76,7 +76,7 @@ on our [Google Cloud Storage documentation page](/data/docs/archival-data/).
 ## M-Lab-managed vs. "Host-Managed" NDT Data
 
 In 2024 M-Lab introduced a new server deployment model referred to as
-"[Host-Managed](https://www.measurementlab.net/contribute/host-managed/)." In
+"[Host-Managed](https://www.measurementlab.net/kb/byos-overview/)." In
 this deployment model, any network provider that wants to host an M-Lab server
 may do so. M-Lab does not manage these servers nor the software services running
 on them in any way. With "host-managed" deployments, it is more difficult for M-Lab
