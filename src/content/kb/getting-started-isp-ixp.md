@@ -77,7 +77,7 @@ The **Bring Your Own Server** program lets ISPs and IXPs host M-Lab measurement 
 - [FAQ: Required Ports for M-Lab Nodes](/kb/required-ports) — firewall and routing requirements
 - [FAQ: Checking Node Probability and Status](/kb/checking-node-probability) — how to verify your node is registered, active, and receiving traffic via the Locate API
 - [FAQ: Docker Compose Troubleshooting — Register Node Issues](/kb/register-node-troubleshooting) — common registration problems and solutions
-- [FAQ: Docker BYOS Monitoring and Logging](/kb/docker-byos-monitoring-logging) — how to monitor a running node
+- [FAQ: BYOS Monitoring and Logging](/kb/byos-monitoring-logging) — how to monitor a running node
 - [FAQ: Environment File Path Issues](/kb/env-file-path-issues) — configuration troubleshooting
 
 **Node hardware minimums:** 4 CPU cores, 8 GB RAM, 50 GB SSD, 1 Gbps connectivity. 10 Gbps and 8+ cores recommended for accurate high-speed measurements.
