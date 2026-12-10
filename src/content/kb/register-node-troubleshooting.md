@@ -10,6 +10,8 @@ tags: [Node Operations]
 difficulty: intermediate
 ---
 
+> **Note:** Running the older Docker Compose setup? See the [autonode documentation](https://github.com/m-lab/autonode).
+
 **Q: My M-Lab node's registration service has stopped sending updates. How do I troubleshoot this?**
 
 **A:** If the registration service (`mlab-node-register`) stops communicating with M-Lab, follow these steps:

@@ -10,6 +10,8 @@ tags: [Node Operations]
 difficulty: beginner
 ---
 
+> **Note:** Running the older Docker Compose setup? See the [autonode documentation](https://github.com/m-lab/autonode).
+
 **Q: My node is unreachable even though it's running. What could be wrong?**
 
 **A:** A common issue is an IP address mismatch between your node configuration and your server's actual public IP. This happens when:

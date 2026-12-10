@@ -12,6 +12,8 @@ difficulty: intermediate
 
 # Setting Up a Host-Managed M-Lab Server
 
+> **Note:** Running the older Docker Compose setup? See the [autonode documentation](https://github.com/m-lab/autonode).
+
 ---
 
 ## Quick Navigation
