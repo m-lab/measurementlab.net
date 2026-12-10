@@ -40,6 +40,8 @@ difficulty: intermediate
 
 > **Note:** If you contribute more than 10 servers or are otherwise exceptional, M-Lab may propose a Memorandum of Understanding (MoU).
 
+If hosting a server is not the best way for your organization to contribute to M-Lab, consider [other options](/contribute/).
+
 ---
 
 ## Requirements
@@ -186,7 +188,7 @@ If no errors appear, your machine should begin receiving production M-Lab tests 
 <!-- keep in sync with m-lab/byos-debian docs/operator/configuring.md,
 "Settings" -->
 
-Your M-Lab node will receive traffic from **many networks**, not just your own. The M-Lab Locate Service directs clients to the geographically closest server — this applies to your own users and users on other networks alike.
+Your M-Lab node will receive traffic from **many networks**, not just your own. The M-Lab [Locate Service](https://github.com/m-lab/locate) directs clients to the geographically closest server — this applies to your own users and users on other networks alike. If your server is the only M-Lab server for a large region, it may attract a significant amount of test traffic.
 
 > **Important:** M-Lab does **not** use network topology or latency (e.g., RTT) to select servers. Selection is based entirely on geolocation.
 
@@ -212,11 +214,13 @@ for other ways in which `mlab-node` can be configured.
 | Latency / RTT | ❌ No |
 | Same network/country | ❌ No |
 
+The selected server may be in a different network than the client's, or in a different country.
+
 This design is **intentional** — M-Lab specifically tests interconnects. M-Lab acknowledges that in some regions, international interconnection is expensive or impractical, and is considering adding an in-country bias option for those cases.
 
-**Geolocation method:** The Locate Service uses Google App Engine's built-in geolocation, falling back to a Maxmind GeoLite2 database when App Engine cannot geolocate a client.
+**Geolocation method:** The Locate Service uses [Google App Engine's built-in geolocation](https://cloud.google.com/appengine/docs/flexible/reference/request-headers#app_engine-specific_headers), falling back to a [Maxmind GeoLite2 database](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/) when App Engine cannot geolocate a client.
 
-> **Debugging tip:** Use your browser's developer tools to inspect the `X-LOCATE-CLIENTLATLON` and `X-LOCATE-CLIENTLATLON-METHOD` response headers from the Locate Service.
+> **Debugging tip:** Use your browser's developer tools to inspect the `X-LOCATE-CLIENTLATLON` and `X-LOCATE-CLIENTLATLON-METHOD` response headers from the [Locate Service](https://locate.measurementlab.net/v2/nearest/ndt/ndt7).
 
 ---
 
@@ -248,12 +252,12 @@ M-Lab collects metrics from your server but **will not alert you** to problems. 
 
 | Service | Endpoint |
 |---------|----------|
-| ndt-server | `http://<hostname/ip>:9990/metrics` |
-| jostler | `http://<hostname/ip>:9991/metrics` |
-| uuid-annotator | `http://<hostname/ip>:9992/metrics` |
-| heartbeat | `http://<hostname/ip>:9993/metrics` |
-| traceroute-caller | `http://<hostname/ip>:9994/metrics` |
-| node_exporter | `http://<hostname/ip>:9995/metrics` |
+| [ndt-server](https://github.com/m-lab/ndt-server) | `http://<hostname/ip>:9990/metrics` |
+| [jostler](https://github.com/m-lab/jostler) | `http://<hostname/ip>:9991/metrics` |
+| [uuid-annotator](https://github.com/m-lab/uuid-annotator) | `http://<hostname/ip>:9992/metrics` |
+| [heartbeat](https://github.com/m-lab/locate/tree/main/cmd/heartbeat) | `http://<hostname/ip>:9993/metrics` |
+| [traceroute-caller](https://github.com/m-lab/traceroute-caller) | `http://<hostname/ip>:9994/metrics` |
+| [node_exporter](https://github.com/prometheus/node_exporter) | `http://<hostname/ip>:9995/metrics` |
 
 **Most useful for host operators:**
 
@@ -280,7 +284,7 @@ M-Lab monitors server resource consumption and data accuracy. M-Lab may:
 
 ## Autojoin — What Happens Automatically
 
-Once your machine is running, the following occur without manual intervention:
+Once your machine is running, the following occur without manual intervention (see the [Autojoin API](https://github.com/m-lab/autojoin), the [Locate API](https://github.com/m-lab/locate), and [ndt-server](https://github.com/m-lab/ndt-server)):
 
 <img width="1460" height="923" alt="image" src="https://github.com/user-attachments/assets/8099fa87-dcf2-4398-be23-f917e755493e" />
 
