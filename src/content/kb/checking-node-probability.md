@@ -4,7 +4,7 @@ title: "FAQ: Checking Node Probability and Status"
 chapter: Running a Node
 chapterOrder: 7
 order: 5
-status: draft
+status: published
 description: How to use the M-Lab Locate Service API to verify your node's probability setting and registration status.
 tags: [Node Operations]
 difficulty: beginner
@@ -12,42 +12,56 @@ difficulty: beginner
 
 **Q: How can I verify my node's current probability setting and registration status?**
 
-**A:** Use the M-Lab Locate Service API to check whether your node is registered, its current probability, and which experiments it's serving.
+**A:** Ask the M-Lab Locate Service which nodes it knows about. Its registrations endpoint lists every registered node with its probability and health.
 
-## Query the Locate API
-
-```bash
-curl "https://locate.measurementlab.net/v2/nearest/ndt/ndt7" | jq .
-```
-
-If your node is registered and healthy, it will appear in the `results` array. The response includes the FQDN, access URLs, and any active experiments.
-
-## Check Node Probability
-
-Each node has a probability value (0.0–1.0) that controls how often the Locate API directs clients to it. A probability of 1.0 means the node is fully active; 0.0 means it's disabled.
-
-You can query a specific node:
+## Check Registration, Probability, and Health
 
 ```bash
-curl "https://locate.measurementlab.net/v2/nearest/ndt/ndt7?lat=<LAT>&lon=<LON>" | jq '.results[] | select(.machine | contains("your-node-hostname"))'
+curl -s "https://locate.measurementlab.net/v2/siteinfo/registrations?format=geo&org=<ORGANIZATION>" \
+    | jq '.features[].properties'
 ```
 
-## Common Registration Issues
+Replace `<ORGANIZATION>` with your organization name, which the node learns when it registers:
 
-- **Node not appearing** — check that the `register-node` container is running and healthy:
+```bash
+cat /run/mlab-node/metadata/registration.env
+```
+
+Each node in the output looks like this:
+
+```json
+{
+  "health": 1,
+  "hostname": "ndt-oma396982-22486078.mlab.autojoin.measurement-lab.org",
+  "machine": "oma396982-22486078",
+  "org": "mlab",
+  "probability": 0.1,
+  "type": "physical",
+  "uplink": "10g"
+}
+```
+
+- `probability` is the `PROBABILITY` setting of the node: see [Test Volume and Probability](/kb/byos-overview/#test-volume-and-probability)
+- `health` is the score the node's heartbeat service reports: 0 means that the Locate Service does not send clients to the node
+- if your node is missing, it is not registered with the Locate Service
+
+The `/v2/nearest` endpoint is not a reliable check: the Locate Service considers each node with its probability at every request, so a node with probability 0.1 appears in about one response out of ten, and only for clients near it.
+
+## Common Issues
+
+- **Node missing**: check the registration service, as explained in [FAQ: Troubleshooting Node Registration](/kb/register-node-troubleshooting)
+
+- **Health 0**: the heartbeat service reports 0 when ndt-server does not accept connections on ports 80 and 443. Check both services:
+
   ```bash
-  docker compose ps register-node
-  docker compose logs register-node --tail 50
+  journalctl -u mlab-node-heartbeat
+  journalctl -u mlab-node-ndt-server
   ```
-- **Probability unexpectedly 0** — M-Lab may have flagged your node for a health check failure; check the `host-service` metrics endpoint
-- **Stale registration** — if you recently changed your node's IP or hostname, it may take up to 10 minutes for the Locate API to reflect the update
 
-## Prometheus Metrics
+- **Healthy, but no tests**: the Locate Service also skips nodes that M-Lab's own monitoring marks as unhealthy, which this output does not show. Contact M-Lab support.
 
-Your node exposes health metrics at `http://your-node:9990/metrics`. Key metrics to check:
+- **Wrong probability**: change it with `sudo dpkg-reconfigure mlab-node`. See the [configuring](https://github.com/m-lab/byos-debian/blob/main/docs/operator/configuring.md) page of the package documentation.
 
-```
-ndt_e2e_latency_seconds    — end-to-end test latency
-ndt_client_connections     — number of active client connections
-registration_last_success  — timestamp of last successful registration
-```
+## Metrics
+
+To track the tests your node serves, see [Prometheus Metrics Endpoints](/kb/byos-overview/#prometheus-metrics-endpoints).
