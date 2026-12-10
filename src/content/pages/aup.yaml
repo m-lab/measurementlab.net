@@ -85,11 +85,11 @@ sections:
 
       ## Host-Managed Deployment Policies
 
-      One of the ways companies, organizations, and other institutions can [contribute to M-Lab](https://www.measurementlab.net/contribute/) is by deploying one or more donated servers as part of M-Lab's [Host Managed Deployment Program](https://www.measurementlab.net/contribute/#host-managed-deployment) as a *platform* *hosting* *provider*.
+      One of the ways companies, organizations, and other institutions can [contribute to M-Lab](https://www.measurementlab.net/contribute/) is by deploying one or more donated servers as part of M-Lab's [Host Managed Deployment Program](https://www.measurementlab.net/kb/byos-overview/) as a *platform* *hosting* *provider*.
 
       If you are contributing servers to M-Lab as a *hosting* *provider*, you acknowledge and agree that:
 
-      - You will comply with the technical requirements set forth on this page under ["Host Managed Deployment](https://www.measurementlab.net/contribute/)," you have the ability to set traffic parameters and probability according to your servers' capacity and machine specifications, and you will maintain adequate server and network requirements as communicated by M-Lab from time to time.
+      - You will comply with the technical requirements set forth in the [BYOS overview](https://www.measurementlab.net/kb/byos-overview/), you have the ability to set traffic parameters and probability according to your servers' capacity and machine specifications, and you will maintain adequate server and network requirements as communicated by M-Lab from time to time.
       - You will ensure your contributed servers are accessible to the public, and to any monitoring system(s) deployed by M-Lab.
       - You are and will remain responsible for the operation, management, maintenance, and updating of your contributed servers. M-Lab will communicate updates and issues that may impact *hosting providers* but is not responsible for the performance of *hosting* *providers'* machines.
       - You have read and agree to the terms of M-Lab's [Privacy Policy](https://www.measurementlab.net/privacy/).
