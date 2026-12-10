@@ -52,7 +52,7 @@ This makes M-Lab data suitable for longitudinal studies, regulatory filings, aca
 - **Run a test yourself** — [speed.measurementlab.net](https://speed.measurementlab.net)
 - **Explore the data** — see [Getting Started with M-Lab Data in BigQuery](#)
 - **Understand the measurements** — see [How M-Lab Measures Internet Speed: NDT7 and MSAK](#)
-- **Run a node** — see [Running Your Own M-Lab Node: The BYOS Program](#)
+- **Run a node** — see [Running Your Own M-Lab Node: The BYOS Program](/kb/byos-overview)
 - **Research applications** — see [Analyzing M-Lab Data: A Researcher's Guide](#)
 
 ## Community and Support
