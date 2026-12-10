@@ -60,12 +60,14 @@ difficulty: intermediate
 - The underlying hardware **must not** carry significant shared workloads
 
 #### Operating System
-- A reasonably up-to-date Linux distribution that supports:
-  - `tcp_bbr` kernel module
-  - Docker
-- No known distro restrictions; M-Lab has tested with **Ubuntu** and **Debian**
+<!-- keep in sync with m-lab/byos-debian docs/operator/installing.md,
+"Before You Start" -->
+- An amd64 machine running **Debian 12 (bookworm)** or newer
+- The kernel must provide the `tcp_bbr` module
 
 #### Network
+<!-- keep the uplink minimum in sync with m-lab/byos-debian
+docs/operator/configuring.md, "Settings" -->
 | Requirement | Specification |
 |-------------|--------------|
 | IPv4 | 1 static address |
@@ -75,11 +77,13 @@ difficulty: intermediate
 > **Uplink example:** If 1 Gb/s consumer connections are available locally, your server needs at least 2 Gb/s.
 
 #### Firewall — Required Open Ports
+<!-- keep in sync with m-lab/byos-debian docs/design/architecture.md,
+"Ports" -->
 | Port | Purpose |
 |------|---------|
 | 80 | Unencrypted NDT tests |
 | 443 | Encrypted NDT tests |
-| 9990–9999 | Monitoring |
+| 9990–9995 | Monitoring |
 
 ---
 
@@ -91,7 +95,7 @@ Host organizations must:
 - [ ] Monitor email from **host-managed@measurementlab.net**
 - [ ] Respond promptly to M-Lab team requests
 - [ ] Apply operating system updates as needed
-- [ ] Reinstall M-Lab software when requested *(further automation is planned)*
+- [ ] Keep the `mlab-node` package up to date *(unattended upgrades do this automatically)*
 - [ ] Provide their own server health monitors and alerts
 - [ ] Monitor traffic volumes and server loads, adjusting serving probability as necessary
 
@@ -119,74 +123,57 @@ M-Lab accepts contributions from **organizations only** — not individuals.
 
 ## Software Deployment
 
-### Step 1 — Clone the Repository
-
-Location on the machine does not matter:
-
-```bash
-git clone https://github.com/m-lab/autonode
-cd autonode
-```
-
-Services run in **Docker containers** managed by **Docker Compose**. The configuration file is `docker-compose.yml` in the repository root.
+M-Lab distributes the node software as a Debian package, `mlab-node`.
+This section covers the common case: installing a new node
+interactively. The [operator documentation](https://github.com/m-lab/byos-debian/blob/main/docs/operator/README.md)
+of the package covers everything else: unattended installation, the
+meaning of each setting, changing the configuration, upgrades, and
+removal.
 
 ---
 
-### Step 2 — Configure Docker Logging
+### Step 1 — Add the APT Repository
 
-Docker's default logging driver (`json-file`) does not rotate logs. The containers in this stack generate significant log output, which can fill your disk over time.
-
-**Fix:** Configure Docker to use the `local` logging driver, which rotates logs automatically.
-
-Add the following to `/etc/docker/daemon.json` (create the file if it doesn't exist):
-
-```json
-{
-  "log-driver": "local"
-}
-```
-
-Then restart the Docker daemon:
+<!-- keep in sync with m-lab/byos-debian docs/operator/installing.md,
+"Adding the APT Repository" -->
 
 ```bash
-sudo systemctl restart docker
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg \
+    -o /etc/apt/keyrings/artifact-registry.asc
+sudo tee /etc/apt/sources.list.d/mlab-node.sources <<'EOF'
+Types: deb
+URIs: https://packages.measurementlab.net/ar
+Suites: mlab-node
+Components: main
+Signed-By: /etc/apt/keyrings/artifact-registry.asc
+EOF
+sudo apt update
 ```
 
 ---
 
-### Step 3 — Configure Environment Variables
+### Step 2 — Install the Package
 
-> **Do not modify** `docker-compose.yml`. All user-configurable settings belong in the `env` file.
+```bash
+sudo apt install mlab-node
+```
 
-#### Environment Variable Reference
+The installer asks for the API key that M-Lab sent you and for the
+IATA code of the nearest large international airport. It proposes
+values for the other settings: check them. The
+[configuring](https://github.com/m-lab/byos-debian/blob/main/docs/operator/configuring.md#settings)
+page explains each setting.
 
-| Variable | Description | Example Value |
-|----------|-------------|---------------|
-| `ORGANIZATION` | Organization name assigned by M-Lab after registration | `myorg` |
-| `API_KEY` | API key provided by M-Lab after registration | *(provided by M-Lab)* |
-| `IATA` | 3-character IATA code of the nearest airport that exists in the [ip2location IATA/ICAO database](https://github.com/ip2location/ip2location-iata-icao/). M-Lab can assist if needed. | `ORD` |
-| `PROBABILITY` | Probability (0.0–1.0) that the Locate Service considers your server as a candidate for each request. Use this to regulate traffic load — see [Test Volume and Probability](#test-volume-and-probability). | `0.5` |
-| `INTERFACE_NAME` | Name of the primary network interface | `eth0`, `enp114s0` |
-| `UPLINK` | Internet connection speed in Gb/s (integer + "g") | `1g`, `10g` |
-| `INTERFACE_MAXRATE` | Bitrate threshold (bits/second) above which the NDT server refuses new connections, preventing uplink saturation and inaccurate measurements. Recommended: 70% of uplink capacity with `UPLINK=10g`; 40% with `UPLINK=1g`. If set lower than the recommended value, also reduce `PROBABILITY` to avoid unnecessary user errors. | `7000000000` *(for 10 Gb/s × 70%)* |
-| `IPV4` | Public IPv4 address of the primary network interface | `203.0.113.10` |
-| `IPV6` | Public IPv6 address of the primary network interface | `2001:db8::1` |
-| `TYPE` | Machine type | `physical` or `virtual` |
+Once every required setting has a value, the installer starts the
+node and enables it at boot.
 
 ---
 
-### Step 4 — Start the Services
+### Step 3 — Check the Node
 
 ```bash
-# Load the tcp_bbr kernel module now, and configure it to load on every reboot
-sudo modprobe tcp_bbr
-# Recommended: add "tcp_bbr" to /etc/modules for persistence across reboots
-
-# Verify environment and credentials (press Ctrl-C to stop when done)
-docker compose --profile check-config --env-file env up
-
-# Start the NDT service in the background (auto-restarts on reboot)
-docker compose --profile ndt --env-file env up -d
+systemctl status mlab-node.target
 ```
 
 If no errors appear, your machine should begin receiving production M-Lab tests **within about one minute**.
@@ -196,6 +183,8 @@ If no errors appear, your machine should begin receiving production M-Lab tests 
 ## Operations & Monitoring
 
 ### Test Volume and Probability
+<!-- keep in sync with m-lab/byos-debian docs/operator/configuring.md,
+"Settings" -->
 
 Your M-Lab node will receive traffic from **many networks**, not just your own. The M-Lab Locate Service directs clients to the geographically closest server — this applies to your own users and users on other networks alike.
 
@@ -203,12 +192,14 @@ Your M-Lab node will receive traffic from **many networks**, not just your own. 
 
 Use the `PROBABILITY` variable to control how often the Locate Service sends traffic to your server. Note that this affects your own network's users as well.
 
-**To apply any change to `PROBABILITY` (or any other parameter):**
+**To change `PROBABILITY` (or any other setting):**
 
 ```bash
-docker compose --profile ndt --env-file env down
-docker compose --profile ndt --env-file env up -d
+sudo dpkg-reconfigure mlab-node
 ```
+
+See [configuring](https://github.com/m-lab/byos-debian/blob/main/docs/operator/configuring.md)
+for other ways in which `mlab-node` can be configured.
 
 ---
 
