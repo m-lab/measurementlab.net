@@ -153,6 +153,6 @@ You can:
 * inspect the methodology and open-source pipeline in the [HERMES GitHub repository](https://github.com/m-lab/hermes/); and
 * read the peer-reviewed paper, ["HERMES: Repurposing User-Driven Speed Tests to Monitor the Internet"](https://doi.org/10.1145/3789240.3829129).
 
-**Network operators can also help expand what HERMES can observe.** HERMES's visibility ultimately depends on where M-Lab measurements are available. Deploying an M-Lab server can increase measurement coverage in a region and expose Internet paths and interconnections that might otherwise be sparsely observed. ISPs, network operators, universities, and other eligible organizations can contribute infrastructure through M-Lab's [host-managed server program](/contribute/host-managed/).
+**Network operators can also help expand what HERMES can observe.** HERMES's visibility ultimately depends on where M-Lab measurements are available. Deploying an M-Lab server can increase measurement coverage in a region and expose Internet paths and interconnections that might otherwise be sparsely observed. ISPs, network operators, universities, and other eligible organizations can contribute infrastructure through M-Lab's [host-managed server program](/kb/byos-overview/).
 
 Open measurement cannot eliminate Internet failures, but it can make them harder to overlook and easier for operators, researchers, civil society, and policymakers to investigate from the same set of facts.
