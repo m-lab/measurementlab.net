@@ -101,6 +101,11 @@
       "status": 301
     },
     {
+      "from": "kb/docker-byos-monitoring-logging",
+      "to": "kb/byos-monitoring-logging",
+      "status": 301
+    },
+    {
       "from": "learn/glossary",
       "to": "learn",
       "status": 301
