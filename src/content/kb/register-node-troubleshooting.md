@@ -19,7 +19,7 @@ difficulty: intermediate
 ## Step 1: Extract Logs for Diagnosis
 
 ```bash
-journalctl -u mlab-node-register > register-logs.txt
+sudo journalctl -u mlab-node-register > register-logs.txt
 ```
 
 ## Step 2: Restart the Node

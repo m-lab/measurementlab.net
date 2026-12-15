@@ -31,7 +31,7 @@ The node's services log to the systemd journal. For example, to follow
 ndt-server's logs:
 
 ```bash
-journalctl -u mlab-node-ndt-server -f
+sudo journalctl -u mlab-node-ndt-server -f
 ```
 
 journald limits its own disk use (by default, 10% of the file system,

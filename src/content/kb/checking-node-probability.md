@@ -24,7 +24,7 @@ curl -s "https://locate.measurementlab.net/v2/siteinfo/registrations?format=geo&
 Replace `<ORGANIZATION>` with your organization name, which the node learns when it registers:
 
 ```bash
-cat /run/mlab-node/metadata/registration.env
+sudo cat /run/mlab-node/metadata/registration.env
 ```
 
 Each node in the output looks like this:
@@ -54,8 +54,8 @@ The `/v2/nearest` endpoint is not a reliable check: the Locate Service considers
 - **Health 0**: the heartbeat service reports 0 when ndt-server does not accept connections on ports 80 and 443. Check both services:
 
   ```bash
-  journalctl -u mlab-node-heartbeat
-  journalctl -u mlab-node-ndt-server
+  sudo journalctl -u mlab-node-heartbeat
+  sudo journalctl -u mlab-node-ndt-server
   ```
 
 - **Healthy, but no tests**: the Locate Service also skips nodes that M-Lab's own monitoring marks as unhealthy, which this output does not show. Contact M-Lab support.

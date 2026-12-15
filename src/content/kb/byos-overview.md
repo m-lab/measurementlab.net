@@ -66,7 +66,7 @@ If hosting a server is not the best way for your organization to contribute to M
 #### Operating System
 <!-- keep in sync with m-lab/byos-debian docs/operator/installing.md,
 "Before You Start" -->
-- An amd64 machine running **Debian 12 (bookworm)** or newer
+- An amd64 machine running **Ubuntu 24.04** or newer, **Debian 12 (bookworm)** or newer, or another Debian derivative with a C library at least as recent as bookworm's (see [build](https://github.com/m-lab/byos-debian/blob/main/docs/design/build.md#package-build))
 - The kernel must provide the `tcp_bbr` module
 
 #### Network
