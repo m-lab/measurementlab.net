@@ -32,7 +32,7 @@ sections:
     cards:
       - title: Global Testing Platform
         content: >-
-          A network of 425+ servers in 75+ metro areas, hosted at
+          A network of 420+ servers in 75+ metro areas, hosted at
           interconnection points and cloud networks.
         color: speed
         icon: measurement
