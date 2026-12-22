@@ -41,7 +41,7 @@ Find all CCoP events and related materials in the CCoP GitHub [repository](https
   - [Presentation recording](https://youtu.be/bP0Ilu1yEnQ)
   - [Jupyter notebook](https://github.com/unicef/giga-mlab-school-connectivity-cop/blob/main/materials/2026-05-IQB-Edu/notebooks)
   - More about the [IQB project](https://www.measurementlab.net/iqb/)
-- [Trac**eroute analysis of Giga schools**](https://giga-traceroutes.measurementlab.net/) by Loqman Salamatian (University of Maryland, M-Lab contributor) covering 28 countries using data from M-Lab speed tests. For each country we follow the routes packets take to leave the network, cross exchanges and borders, and reach test servers. The result shows how direct, resilient, and local each country's path to the Internet is.
+- **[Traceroute analysis of Giga schools](https://giga-traceroutes.measurementlab.net/)** by Loqman Salamatian (University of Maryland, M-Lab contributor) covering 28 countries using data from M-Lab speed tests. For each country we follow the routes packets take to leave the network, cross exchanges and borders, and reach test servers. The result shows how direct, resilient, and local each country's path to the Internet is.
   - Presentation recording
   - [Slides](https://drive.google.com/file/d/1g9JNPZ-cAF0-YDq788auVEcjISDwFSVw/view)
 - [**“Learning Ready” Connectivity for Schools**](https://www.measurementlab.net/blog/cop-qoe-design-document/) - this design document by Simone Basso (M-Lab) describes Quality of Experience (QoE) measurements for schools. The intention is to create measurements that can be incorporated into GigaMeter or other school connectivity measurement tools. The measurements should define and measure "learning-ready" connectivity for schools. 
