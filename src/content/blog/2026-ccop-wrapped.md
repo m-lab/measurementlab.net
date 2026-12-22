@@ -11,7 +11,7 @@ excerpt: >-
 authors:
   - melissa-newcomb
   - pavlos-sermpezis
-status: draft
+status: published
 publishedDate: 2026-12-22
 heroImage: ../../assets/community/gigamlab.jpeg
 relatedPosts:
