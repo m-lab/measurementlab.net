@@ -30,19 +30,19 @@ Find all CCoP events and related materials in the CCoP GitHub [repository](https
 
 ## **New Resources**
 
-- **[Monthly Stats Data 2009-2026]((https://www.measurementlab.net/data/monthly-stats/)** - A historical data set crossed by country, subdivision, and asn for both upload and download tests in M-Lab.
-  - Presentation recording
+- [**Monthly Stats Data 2009-2026**]((https://www.measurementlab.net/data/monthly-stats/) - A historical data set crossed by country, subdivision, and asn for both upload and download tests in M-Lab.
+  - [Presentation recording](https://youtu.be/kZKwTiMH2IQ)
 - [**M-Lab Knowledge Base**](https://www.measurementlab.net/kb/) - as part of the M-Lab website update, we have created a new way to share and update technical documentation and educational materials. Let us know what resources you’d like to find here!
 
 ## **Original Analysis on School Connectivity**
 
-- **[“Two Internets, One Classroom: Why Mongolia’s 130 Mbps Tells Only Half the Story](https://giga.global/two-internets-one-classroom-why-mongolias-130-mbps-tells-only-half-the-story/)”** - a blog post by Maria Antonia Bravo (Giga) analyzing the difference between Mongolia’s domestic and international connectivity, and what that means for schools. 
-- [**IQB-Edu**](https://github.com/unicef/giga-mlab-school-connectivity-cop/tree/main/materials/2026-05-IQB-Edu) - A case study by Pavlos Sermpezis (M-Lab) and Maria Antonia Bravo (Giga) exploration in Moldova to adapt the Internet Quality Barometer for education. 
+- **[“Two Internets, One Classroom: Why Mongolia’s 130 Mbps Tells Only Half the Story](https://giga.global/two-internets-one-classroom-why-mongolias-130-mbps-tells-only-half-the-story/)”** - a blog post by Maria Antonia Bravo (UNICEF Giga) analyzing the difference between Mongolia’s domestic and international connectivity, and what that means for schools. 
+- [**IQB-Edu**](https://github.com/unicef/giga-mlab-school-connectivity-cop/tree/main/materials/2026-05-IQB-Edu) - A case study by Pavlos Sermpezis (M-Lab) and Maria Antonia Bravo (UNICEF Giga) exploration in Moldova to adapt the Internet Quality Barometer for education. 
   - [Presentation recording](https://youtu.be/bP0Ilu1yEnQ)
   - [Jupyter notebook](https://github.com/unicef/giga-mlab-school-connectivity-cop/blob/main/materials/2026-05-IQB-Edu/notebooks)
   - More about the [IQB project](https://www.measurementlab.net/iqb/)
-- **[Traceroute analysis of Giga schools](https://giga-traceroutes.measurementlab.net/)** by Loqman Salamatian (University of Maryland, M-Lab contributor) covering 28 countries using data from M-Lab speed tests. For each country we follow the routes packets take to leave the network, cross exchanges and borders, and reach test servers. The result shows how direct, resilient, and local each country's path to the Internet is.
-  - Presentation recording
+- [**Traceroute analysis of Giga schools**](https://giga-traceroutes.measurementlab.net/) by Loqman Salamatian (University of Maryland, M-Lab contributor) covering 28 countries using data from M-Lab speed tests. For each country we follow the routes packets take to leave the network, cross exchanges and borders, and reach test servers. The result shows how direct, resilient, and local each country's path to the Internet is.
+  - [Presentation recording](https://youtu.be/hAsYUI0lVxw)
   - [Slides](https://drive.google.com/file/d/1g9JNPZ-cAF0-YDq788auVEcjISDwFSVw/view)
 - [**“Learning Ready” Connectivity for Schools**](https://www.measurementlab.net/blog/cop-qoe-design-document/) - this design document by Simone Basso (M-Lab) describes Quality of Experience (QoE) measurements for schools. The intention is to create measurements that can be incorporated into GigaMeter or other school connectivity measurement tools. The measurements should define and measure "learning-ready" connectivity for schools. 
   - [Design Document](https://github.com/unicef/giga-mlab-school-connectivity-cop/blob/main/materials/qoe-measurements-design.md)
