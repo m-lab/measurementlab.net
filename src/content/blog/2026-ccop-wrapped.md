@@ -30,7 +30,7 @@ Find all CCoP events and related materials in the CCoP GitHub [repository](https
 
 ## **New Resources**
 
-- [**Monthly Stats Data 2009-2026**]((https://www.measurementlab.net/data/monthly-stats/) - A historical data set crossed by country, subdivision, and asn for both upload and download tests in M-Lab.
+- **[Monthly Stats Data 2009-2026](/data/monthly-stats/)** - A historical data set crossed by country, subdivision, and asn for both upload and download tests in M-Lab.
   - [Presentation recording](https://youtu.be/kZKwTiMH2IQ)
 - [**M-Lab Knowledge Base**](https://www.measurementlab.net/kb/) - as part of the M-Lab website update, we have created a new way to share and update technical documentation and educational materials. Let us know what resources you’d like to find here!
 
