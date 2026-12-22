@@ -51,7 +51,7 @@ Find all CCoP events and related materials in the CCoP GitHub [repository](https
 
 - **John Warenes** at UNHCR Innovation Accelerator shared the initiative to measure cellular data in forced displacement contexts. 
   - More about the [initiative](https://refugeeconnectivity.org/)  and a report on [Rwanda](https://www.unhcr.org/innovation/sites/default/files/2026-06/Rwanda-Connectivity-and-Digital-Work-Report-2026.pdf)  
-  - [Test findings](https://www.measurementlab.net/iqb/)
+  - [Test findings](https://unhcr-cfr-dev.unhcr-cwh-test2.un-icc.cloud/our-insights/reports/access-and-barriers-connectivity-and-digital-work-refugees-and-host)
 - **Hunter Thompson,** Director of Telecommunications and Connectivity for the Vermont Department of Public Service presented an innovative state-level connectivity measurement initiative.
   - [Slides](https://drive.google.com/file/d/16QSHtGGR-d08ElYVck83jlVP6KZ1sC3h/view?usp=sharing)
   - [Mobile Wireless Drive Test | Department of Public Service](https://publicservice.vermont.gov/telecommunications-and-connectivity/mobile-wireless-drive-test)
