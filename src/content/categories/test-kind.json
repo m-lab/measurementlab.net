@@ -23,7 +23,7 @@
     {
       "id": "partner-tests",
       "name": "Partner Tests",
-      "description": "Tests created by and maintained by partners but the data is published by M-Lab. ",
+      "description": "Tests created by and maintained by partners and the data is published by M-Lab. ",
       "order": 40
     }
   ]
