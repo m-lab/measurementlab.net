@@ -73,6 +73,16 @@ sections:
       - /tests/hermes/
     type: tests
   - background:
+      color: white
+      type: full
+    title: Partner Tests
+    description: >-
+      Tests created by and maintained by partners and the data is published by
+      M-Lab.
+    tests:
+      - /tests/iprs/
+    type: tests
+  - background:
       color: speed-light
       type: full
     withTOC: false
@@ -142,13 +152,3 @@ sections:
             href: https://speed.measurementlab.net/
         type: button
     type: flexi
-  - background:
-      color: white
-      type: full
-    title: Partner Tests
-    description: >-
-      Tests created by and maintained by partners and the data is published by
-      M-Lab.
-    tests:
-      - /tests/iprs/
-    type: tests
