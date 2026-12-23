@@ -1,14 +1,15 @@
 ---
-permalink: /tests/iprs/
-title: "IP Route Survey (IPRS)"
-status: published
-description: "An initiative to continuously monitor IP-level routing across the internet."
-testStatus: current
-icon: /src/assets/images/tests/traceroute.png
-order: 10
 showInIndex: false
+slug: iprs
+permalink: /tests/iprs/
+title: IP Route Survey (IPRS)
+description: An initiative to continuously monitor IP-level routing across the internet.
+kind: partner-tests
+testStatus: current
+status: published
+icon: /src/assets/dioptra-data-logomark.svg
+order: 40
 ---
-
 # IP Route Survey (IPRS)
 
 [IPRS](https://iprs.dioptra.io/) is an initiative to continuously monitor IP-level routing across the internet.
