@@ -13,7 +13,7 @@ excerpt: >-
 authors:
   - pavlos-sermpezis
   - melissa-newcomb
-status: draft
+status: published
 publishedDate: 2026-12-23
 relatedPosts:
   - imc2025-hackathon
