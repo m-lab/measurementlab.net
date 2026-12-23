@@ -15,6 +15,12 @@
       "order": 20
     },
     {
+      "id": "partner-data",
+      "name": "Patner Datasets ",
+      "description": "Datasets contributed to M-Lab by external measurement partners to enable public access.  ",
+      "order": 30
+    },
+    {
       "id": "uncategorized",
       "name": "Other Datasets",
       "description": "",
