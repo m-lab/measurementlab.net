@@ -1465,6 +1465,8 @@ content:
               value: core-service
             - label: Analysis System
               value: analysis-system
+            - label: Partner Tests
+              value: partner-tests
           # pages-cms:category-sync end
         description: What this entry is. Test for a measurement test that collects data from clients, Core Service for a platform service that supports every test, Analysis System for a system that analyzes data already collected.
       - name: testStatus
