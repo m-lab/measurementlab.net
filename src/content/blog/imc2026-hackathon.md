@@ -47,5 +47,4 @@ Teams have written up their work, including code, figures and presentations, in 
 
 We're grateful to everyone who joined us in Karlsruhe and brought their ideas, questions and energy to the hackathon. We enjoyed working alongside you and learning about your research, and we hope the projects continue beyond the day. Many thanks to the Internet Society for co-sponsoring the event, and to our co-organizers for preparing datasets, documentation and project ideas and for supporting the teams throughout the day.
 
-
 ![Open Measurement Hackathon at IMC 2026 group photo.](../../assets/images/blog/2026-12-23-imc2026-hackathon/imc2026-hackathon-photo.jpg)
