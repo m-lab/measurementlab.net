@@ -3,42 +3,28 @@ permalink: community
 status: published
 zigzag: secondary-light
 sections:
-  - type: richText
-    background:
+  - background:
       color: white
       type: full
     withTOC: false
-    content: |-
-      ## About the M-Lab Community
-
-      M-Lab contributes to a global community of researchers and technologists working on Internet measurement. Through community-building events, M-lab fosters collaboration, knowledge sharing, and the development of new measurement tools.
-
-      We value each member of our community and ask members treat each other with respect and kindness in our [Community Guidelines](/community-guidelines).
-
-      ## Access Data and Discuss Ideas
-
-      M-Lab hosts [Community Calls](https://youtube.com/playlist?list=PLz8pFRnFxSSZBJG4E-KsWksLxzHjLz1gQ&si=NcycaU413L55NjK0) to share latest news, highlight important work from within the community, and discuss trends in Internet measurement.
-
-      In addition, you can join M-Lab’s Discuss list to access M-Lab data on Big Query and/or swap ideas and ask questions from fellow researchers. With over 2,000 members, the M-Lab Discuss email list is a network of incredible minds! 
-
-      ![](/src/assets/community/LYO2024MadridCrop.png)
-
-      *M-Lab Advisory Committee member Lai Yi Ohlsen explains M-Lab data to IMC Hackathon 2024 participants*
-  - type: button
-    background:
+    content: "## About the M-Lab Community\n\nM-Lab contributes to a global community of researchers and technologists working on Internet measurement. Through community-building events, M-lab fosters collaboration, knowledge sharing, and the development of new measurement tools.\n\nWe value each member of our community and ask members treat each other with respect and kindness in our [Community Guidelines](/community-guidelines).\n\n## Access Data and Discuss Ideas\n\nM-Lab hosts [Community Calls](https://youtube.com/playlist?list=PLz8pFRnFxSSZBJG4E-KsWksLxzHjLz1gQ&si=NcycaU413L55NjK0) to share latest news, highlight important work from within the community, and discuss trends in Internet measurement.\n\nIn addition, you can join M-Lab’s Discuss list to access M-Lab data on Big Query and/or swap ideas and ask questions from fellow researchers. With over 2,000 members, the M-Lab Discuss email list is a network of incredible minds!\_\n\n![](/src/assets/community/LYO2024MadridCrop.png)\n\n*M-Lab Advisory Committee member Lai Yi Ohlsen explains M-Lab data to IMC Hackathon 2024 participants*"
+    type: richText
+  - background:
       color: white
       type: full
     buttons:
       - variant: secondary
         size: md
+        icon: ""
         text: Join the M-Lab Discuss List
         href: https://groups.google.com/a/measurementlab.net/g/discuss
       - variant: secondary
         size: md
+        icon: ""
         text: M-Lab Community Calls
         href: https://youtube.com/playlist?list=PLz8pFRnFxSSZBJG4E-KsWksLxzHjLz1gQ&si=NcycaU413L55NjK0
-  - type: richText
-    background:
+    type: button
+  - background:
       color: white
       type: full
     withTOC: false
@@ -81,88 +67,49 @@ sections:
       *Giga, M-Lab, Internet Society, and guests outside the Giga offices in
       Barcelona, Spain after the announcement of the CCoP at Pulse Research
       week.*
-  - type: button
-    background:
+    type: richText
+  - background:
       color: white
       type: full
     buttons:
       - variant: secondary
         size: md
+        icon: ""
         text: Join the CCoP
         href: https://groups.google.com/a/measurementlab.net/g/connectivity-cop
       - variant: secondary
         size: md
+        icon: ""
         text: More about the CCoP
         href: /gigamlabccop
-  - type: richText
-    background:
+    type: button
+  - background:
       color: white
       type: full
     withTOC: false
-    content: >-
-      ### Hackathons
-
-
-      M-Lab also runs hackathons, and for the last four years has run a
-      hackathon in partnership with other Internet measurement groups on the
-      sidelines of the Internet Measurement Conference. 
-
-
-      We believe in providing emerging Internet measurement researchers the
-      opportunity to apply their skills and knowledge to interesting and current
-      issues in Internet measurement. It also provides participants with an
-      opportunity to network, not only with Hackathon hosts and mentors, but
-      also with each other. 
-
-
-      ***[Find out more about the 2026 IMC Hackathon](/imc-hackathon-2026)***
-
-
-      **Past IMC Hackathons** 
-
-
-      - [2025 IMC Hackathon in Madison,
-      WI](https://www.measurementlab.net/blog/imc2025-hackathon/)
-
-      - [2024 IMC Hackathon in Madrid,
-      Spain](https://conferences.sigcomm.org/imc/2024/hackathon/) 
-
-      - [2023 IMC Hackathon in Montreal,
-      Canada](https://conferences.sigcomm.org/imc/2023/hackaton/)
-
-      - [2022 IMC Hackathon in Nice,
-      France](https://www.measurementlab.net/blog/imc22-hackathon/)
-
-
-      [Reach out](mailto:hello@measurementlab.net) with your ideas for
-      hackathons or other convenings!
-
-
-      ![](/src/assets/community/PS2025IMCHackathon.jpg)
-
-
-      *Director, Technical Lead, Pavlos Sermpezis presenting to IMC Hackathon
-      2025 participants*.
-  - type: button
-    background:
+    content: "### Hackathons\n\nM-Lab also runs hackathons, and for the last five years has run a hackathon in partnership with other Internet measurement groups on the sidelines of the Internet Measurement Conference.\_\n\nWe believe in providing emerging Internet measurement researchers the opportunity to apply their skills and knowledge to interesting and current issues in Internet measurement. It also provides participants with an opportunity to network, not only with Hackathon hosts and mentors, but also with each other.\_\n\n**Past IMC Hackathons**\_\n\n- [2026 IMC Hackathon in Karlsruhe, Germany](https://www.measurementlab.net/blog/imc2026-hackathon/)\n- [2025 IMC Hackathon in Madison, WI](https://www.measurementlab.net/blog/imc2025-hackathon/)\n- [2024 IMC Hackathon in Madrid, Spain](https://conferences.sigcomm.org/imc/2024/hackathon/)\_\n- [2023 IMC Hackathon in Montreal, Canada](https://conferences.sigcomm.org/imc/2023/hackaton/)\n- [2022 IMC Hackathon in Nice, France](https://www.measurementlab.net/blog/imc22-hackathon/)\n\nFind project materials and dataset documentation from all past hackathons in our [GitHub repository!](https://github.com/m-lab/open-measurement-hackathon)\n\n[Reach out](mailto:hello@measurementlab.net) with your ideas for hackathons or other convenings!\n\n![](/src/assets/community/PS2025IMCHackathon.jpg)\n\n*Director, Technical Lead, Pavlos Sermpezis presenting to IMC Hackathon 2025 participants*."
+    type: richText
+  - background:
       color: white
       type: full
     buttons:
       - variant: secondary
         size: md
+        icon: ""
         text: Find out more about this year's IMC Hackathon
         href: /imc-hackathon-2026
-  - type: flexi
-    background:
+    type: button
+  - background:
       color: primary-light
       type: contained
     title: M-Lab Team at Pulse Research Week in 2025
     sections:
-      - type: richText
-        background:
+      - background:
           color: primary-light
           type: full
         withTOC: false
         content: |+
           ![](/src/assets/community/MLab2025BCN.jpg)
 
+        type: richText
+    type: flexi
