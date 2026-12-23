@@ -19,6 +19,12 @@
       "name": "Analysis System",
       "description": "A system that analyzes data already collected on the platform rather than collecting measurements of its own.",
       "order": 30
+    },
+    {
+      "id": "partner-tests",
+      "name": "Partner Tests",
+      "description": "Tests created by and maintained by partners but the data is published by M-Lab. ",
+      "order": 40
     }
   ]
 }
