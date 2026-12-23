@@ -1,0 +1,11 @@
+{
+  "id": "iprs",
+  "title": "IP Route Survey ",
+  "status": "draft",
+  "description": "IPRS is an initiative to continuously monitor IP-level routing across the internet. This is done through the regular collection of traceroute-style measurements that are launched from multiple vantage points towards a significant portion of the internet’s routable address blocks. The survey is conducted by the Dioptra research group at Sorbonne University’s LIP6 computer science laboratory.\n\n",
+  "keywords": [
+    "ip"
+  ],
+  "spatialCoverage": "Global",
+  "relatedDatasets": []
+}
