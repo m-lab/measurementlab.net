@@ -3,8 +3,7 @@ permalink: tests
 status: published
 zigzag: speed-dark
 sections:
-  - type: richText
-    background:
+  - background:
       color: speed-light
       type: full
     withTOC: false
@@ -40,8 +39,8 @@ sections:
       emails, browsing, messages, or downloads. The tests also do not collect
       personally identifiable information about your online activity.  
 
-  - type: tests
-    background:
+    type: richText
+  - background:
       color: speed-light
       type: contained
     title: Current Tests
@@ -52,8 +51,8 @@ sections:
       - /tests/neubot/
       - /tests/msak/
       - /tests/wehe/
-  - type: tests
-    background:
+    type: tests
+  - background:
       color: white
       type: contained
     title: Core Services
@@ -62,17 +61,18 @@ sections:
       - /tests/pcap/
       - /tests/tcp-info/
       - /tests/traceroute/
-  - type: tests
-    background:
+    type: tests
+  - background:
       color: gray
       type: contained
     title: Analysis Systems
-    description: Systems that analyze data collected on the M-Lab platform, rather
-      than collecting measurements of their own
+    description: >-
+      Systems that analyze data collected on the M-Lab platform, rather than
+      collecting measurements of their own
     tests:
       - /tests/hermes/
-  - type: richText
-    background:
+    type: tests
+  - background:
       color: speed-light
       type: full
     withTOC: false
@@ -109,8 +109,8 @@ sections:
       If you need help running a test or troubleshooting an issue, you can
       search the support site for answers to common questions. You can also
       [contact the team directly.](mailto:support@measurementlab.net)  
-  - type: tests
-    background:
+    type: richText
+  - background:
       color: gray
       type: contained
     title: Retired Tests
@@ -125,18 +125,30 @@ sections:
       - /tests/ooni/
       - /tests/pathload2/
       - /tests/shaperprobe/
-  - type: flexi
-    background:
+    type: tests
+  - background:
       color: speed-light
       type: full
     title: Run a Speed Test
     sections:
-      - type: button
-        background:
+      - background:
           color: speed-light
           type: full
         buttons:
           - variant: speed
             size: md
+            icon: ""
             text: M-Lab Speed Test
             href: https://speed.measurementlab.net/
+        type: button
+    type: flexi
+  - background:
+      color: white
+      type: full
+    title: Partner Tests
+    description: >-
+      Tests created by and maintained by partners and the data is published by
+      M-Lab.
+    tests:
+      - /tests/iprs/
+    type: tests
