@@ -1846,6 +1846,8 @@ content:
               value: enriched
             - label: Raw Datasets
               value: raw
+            - label: Patner Datasets 
+              value: partner-data
             - label: Other Datasets
               value: uncategorized
           # pages-cms:category-sync end
