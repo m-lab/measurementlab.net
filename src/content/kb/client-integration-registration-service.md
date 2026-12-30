@@ -39,7 +39,7 @@ CIRS makes it possible to distinguish integrator traffic from general public tra
 | Registered nonprofit / research | Nonprofit organizations, research institutions | Discounted rates and/or in-kind contribution agreements |
 | Registered commercial | Commercial integrators | Paid; preferential rates for early members and current sponsors |
 
-The unregistered tier will continue to serve the general public at no cost — CIRS does not change how individual users run tests today. Commercial use of the platform above the standard thresholds will carry a cost, reflecting the ongoing investment M-Lab's global measurement infrastructure requires. M-Lab is an open-source nonprofit, and this gives commercial partners a way to contribute back to the platform they rely on.
+Eventually we plan to register all users to improve platform security. There will remain a free tier that continues to serve the general public at no cost — CIRS does not change how individual users run tests today. Commercial use of the platform above the standard thresholds will carry a cost, reflecting the ongoing investment M-Lab's global measurement infrastructure requires. M-Lab is an open-source nonprofit, and this gives commercial partners a way to contribute back to the platform they rely on.
 
 ## Joining the Pilot
 
