@@ -549,7 +549,7 @@ The Data collection is the catalogue of M-Lab's published data, shown at `/data`
 | **Dataset Name**        | Yes      | Display title                                                              |
 | **Status**              | Yes      | Draft, Published, or Archived                                              |
 | **Description**         | Yes      | Plain-text summary (also used for search engines)                          |
-| **Data Category**       | No       | Raw (archival logs) or Enriched (parsed and queryable)                      |
+| **Data Category**       | No       | Raw (archival logs), Enriched (queryable) or Partner (from partners)       |
 | **Related Test**        | No       | The M-Lab test this data comes from                                        |
 | **Related Datasets**    | No       | Other closely related datasets                                             |
 | **Coverage Start Date** | No       | Earliest data available (e.g., `2009-01-01`)                               |
