@@ -17,7 +17,7 @@
   "updateFrequency": "daily",
   "accessPoints": [
     {
-      "label": "IPRS data on M-Lab",
+      "label": "IPRS data schema and documentation",
       "url": "https://www.measurementlab.net/tests/iprs/",
       "format": "Documentation",
       "description": "How to access the IPRS tables on BigQuery, with schemas and example queries"
@@ -26,12 +26,12 @@
       "label": "IPRS website",
       "url": "https://iprs.dioptra.io/",
       "format": "Website",
-      "description": "The IPRS project website, maintained by the Dioptra research group"
+      "description": "The IPRS project website"
     }
   ],
   "documentationLinks": [
     {
-      "label": "IPRS test documentation",
+      "label": "IPRS test and data documentation",
       "url": "https://www.measurementlab.net/tests/iprs/"
     },
     {
