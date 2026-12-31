@@ -16,8 +16,8 @@
     },
     {
       "id": "partner-data",
-      "name": "Patner Datasets ",
-      "description": "Datasets contributed to M-Lab by external measurement partners to enable public access.  ",
+      "name": "Partner Datasets",
+      "description": "Datasets contributed to M-Lab by external measurement partners to enable public access.",
       "order": 30
     },
     {

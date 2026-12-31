@@ -169,7 +169,7 @@ Categories control filtering and grouping. Each file in `src/content/categories/
 | `publications.json` | Publication types    | 4     | paper, regulatory-filing, presentation, documentation        |
 | `tests.json`        | Test groupings       | 1     | Current Tests                                                |
 | `kb.json`           | Knowledge base tags  | 25    | Core Services, Data Access, BigQuery, NDT, PCAP, Research    |
-| `data.json`         | Data catalog groups  | 3     | enriched, raw, uncategorized                                 |
+| `data.json`         | Data catalog groups  | 4     | enriched, raw, partner-data, uncategorized                   |
 | `test-kind.json`    | Test kinds           | 3     | test, core-service, analysis-system                          |
 | `test-status.json`  | Test statuses        | 2     | current, retired                                             |
 

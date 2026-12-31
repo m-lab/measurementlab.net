@@ -1,16 +1,42 @@
 {
   "id": "iprs",
-  "title": "IP Route Survey ",
-  "status": "draft",
-  "description": "IPRS is an initiative to continuously monitor IP-level routing across the internet. This is done through the regular collection of traceroute-style measurements that are launched from multiple vantage points towards a significant portion of the internet’s routable address blocks. The survey is conducted by the Dioptra research group at Sorbonne University’s LIP6 computer science laboratory.\n\n",
+  "title": "IP Route Survey (IPRS)",
+  "status": "published",
+  "description": "IPRS is an initiative to continuously monitor IP-level routing across the Internet. This is done through the regular collection of traceroute-style measurements that are launched from multiple vantage points towards a significant portion of the Internet’s routable address blocks. The survey is conducted by the Dioptra research group at Sorbonne University’s LIP6 computer science laboratory.",
   "keywords": [
     "ip",
     "traceroute",
     "routing"
   ],
   "category": "partner-data",
+  "testRef": "iprs",
   "relatedDatasets": [],
+  "temporalCoverageStart": "2025-03",
+  "temporalCoverageEnd": "present",
   "spatialCoverage": "Global",
-  "accessPoints": [],
-  "documentationLinks": []
+  "updateFrequency": "daily",
+  "accessPoints": [
+    {
+      "label": "IPRS data schema and documentation",
+      "url": "https://www.measurementlab.net/tests/iprs/",
+      "format": "Documentation",
+      "description": "How to access the IPRS tables on BigQuery, with schemas and example queries"
+    },
+    {
+      "label": "IPRS website",
+      "url": "https://iprs.dioptra.io/",
+      "format": "Website",
+      "description": "The IPRS project website"
+    }
+  ],
+  "documentationLinks": [
+    {
+      "label": "IPRS test and data documentation",
+      "url": "https://www.measurementlab.net/tests/iprs/"
+    },
+    {
+      "label": "IPRS website",
+      "url": "https://iprs.dioptra.io/"
+    }
+  ]
 }

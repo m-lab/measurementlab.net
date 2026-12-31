@@ -1848,12 +1848,12 @@ content:
               value: enriched
             - label: Raw Datasets
               value: raw
-            - label: Patner Datasets 
+            - label: Partner Datasets
               value: partner-data
             - label: Other Datasets
               value: uncategorized
           # pages-cms:category-sync end
-        description: 'Raw = unprocessed archives on GCS. Enriched = parsed, annotated, queryable via BigQuery. Leave empty to group the dataset under Other Datasets.'
+        description: 'Raw = unprocessed archives on GCS. Enriched = parsed, annotated, queryable via BigQuery. Partner = contributed by external measurement partners. Leave empty to group the dataset under Other Datasets.'
 
       - name: testRef
         label: Related Test
