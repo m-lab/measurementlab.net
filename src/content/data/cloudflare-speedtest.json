@@ -1,0 +1,42 @@
+{
+  "id": "cloudflare-speedtest",
+  "title": "Cloudflare Speed Test Dataset",
+  "status": "draft",
+  "description": "The Cloudflare speed test dataset contains the results of tests that users run at speed.cloudflare.com. Each result includes download and upload speed, latency, jitter, and packet loss, as well as the Aggregated Internet Measurement (AIM) scores, which rate how well a connection suits streaming, gaming, and video calls. The tests are run by Cloudflare, against Cloudflare's network, and do not use M-Lab servers. The data is released under the CC BY-NC 4.0 license.",
+  "category": "partner-data",
+  "relatedDatasets": [
+    "ndt"
+  ],
+  "temporalCoverageStart": "2022-06",
+  "temporalCoverageEnd": "present",
+  "spatialCoverage": "Global",
+  "hideLicense": true,
+  "updateFrequency": "continuous",
+  "accessPoints": [
+    {
+      "label": "BigQuery",
+      "url": "https://console.cloud.google.com/bigquery?project=measurement-lab&ws=!1m5!1m4!4m3!1smeasurement-lab!2scloudflare!3sspeedtest_speed1",
+      "format": "BigQuery",
+      "type": "query",
+      "description": "Speed test results and AIM scores, one row per test."
+    }
+  ],
+  "documentationLinks": [
+    {
+      "label": "License: CC BY-NC 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    {
+      "label": "Cloudflare Speed Test Dataset: access, example query, and schema",
+      "url": "/kb/cloudflare-speedtest-dataset"
+    },
+    {
+      "label": "M-Lab's announcement of the dataset",
+      "url": "https://www.measurementlab.net/blog/cloudflare-aimscoredata-announcement/"
+    },
+    {
+      "label": "Cloudflare's article on AIM",
+      "url": "https://blog.cloudflare.com/aim-database-for-internet-quality/"
+    }
+  ]
+}
