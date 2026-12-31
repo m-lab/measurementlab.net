@@ -11,7 +11,7 @@
   "category": "partner-data",
   "testRef": "iprs",
   "relatedDatasets": [],
-  "temporalCoverageStart": "2025-03-20",
+  "temporalCoverageStart": "2025-03",
   "temporalCoverageEnd": "present",
   "spatialCoverage": "Global",
   "updateFrequency": "daily",
