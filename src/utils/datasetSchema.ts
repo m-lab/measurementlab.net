@@ -72,6 +72,7 @@ export const buildDatasetNode = (
     title,
     description,
     spatialCoverage,
+    hideLicense,
     accessPoints,
     documentationLinks,
     testRef,
@@ -100,7 +101,7 @@ export const buildDatasetNode = (
     publisher: MLAB_CREATOR,
     maintainer: MLAB_CREATOR,
     inLanguage: 'en',
-    license: LICENSE_URL,
+    ...(hideLicense ? {} : { license: LICENSE_URL }),
     isAccessibleForFree: true,
     keywords: keywordsFor(ds.data),
     includedInDataCatalog: {

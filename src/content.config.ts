@@ -530,7 +530,7 @@ const accessPointSchema = z.object({
 //   dc:creator / dc:publisher  → "Measurement Lab"
 //   dc:language                → "en"
 //   dc:type                    → "Dataset"
-//   dc:rights / license        → "CC0 1.0 Universal"
+//   dc:rights / license        → "CC0 1.0 Universal" (unless hideLicense is set)
 //   dc:subject                 → ["Internet measurement", "Network performance",
 //                                  "Broadband", "Open data"]
 //
@@ -567,6 +567,9 @@ const dataCollection = defineCollection({
 
     // Spatial coverage (defaults to "Global" at render time)
     spatialCoverage: z.string().optional().default('Global'),
+
+    // Leaves out the CC0 license, for datasets that have a different one
+    hideLicense: z.boolean().optional().default(false),
 
     // Update cadence
     updateFrequency: z

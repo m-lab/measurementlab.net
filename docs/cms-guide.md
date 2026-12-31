@@ -555,6 +555,7 @@ The Data collection is the catalogue of M-Lab's published data, shown at `/data`
 | **Coverage Start Date** | No       | Earliest data available (e.g., `2009-01-01`)                               |
 | **Coverage End Date**   | No       | Latest data, or `present` for ongoing collection                           |
 | **Spatial Coverage**    | No       | Geographic scope (defaults to "Global")                                    |
+| **Hide License**        | No       | Turn on if the data is not released under CC0 (off by default)             |
 | **Update Frequency**    | No       | Continuous, Daily, Weekly, Monthly, Irregular, or Static                   |
 | **Approximate Size**    | No       | Human-readable size hint (e.g., "~500 GB/year")                            |
 | **Access Points**       | No       | Where to get the data — see below                                          |
