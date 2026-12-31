@@ -1778,7 +1778,7 @@ content:
   #   dc:creator / dc:publisher  → "Measurement Lab"
   #   dc:language                → "en"
   #   dc:type                    → "Dataset"
-  #   dc:rights / license        → "CC0 1.0 Universal"
+  #   dc:rights / license        → "CC0 1.0 Universal" (unless Hide License is on)
   #   dc:subject                 → Internet measurement, Network performance,
   #                                 Broadband, Open data
   # --------------------------------------------------------------------------
@@ -1897,6 +1897,13 @@ content:
         required: false
         default: Global
         description: 'Geographic scope of the data (default: Global)'
+
+      - name: hideLicense
+        label: Hide License
+        type: boolean
+        required: false
+        default: false
+        description: 'Turn on if the data is not released under CC0. The dataset page will then not show a license.'
 
       - name: updateFrequency
         label: Update Frequency

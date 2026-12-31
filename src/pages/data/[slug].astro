@@ -11,6 +11,7 @@
  *
  * M-Lab constants (creator, publisher, license, language, type, subject)
  * are pre-populated here — intentionally not stored in content files.
+ * The license is left out when a dataset sets `hideLicense`.
  */
 import { getCollection } from 'astro:content';
 import JsonLd from '@components/atoms/JsonLd.astro';
@@ -67,6 +68,7 @@ const {
   temporalCoverageStart,
   temporalCoverageEnd,
   spatialCoverage,
+  hideLicense,
   updateFrequency,
   accessPoints,
   dataSize,
@@ -153,8 +155,8 @@ const metadata = [
 		<meta name="DC.publisher" content="Measurement Lab" />
 		<meta name="DC.language" content="en" />
 		<meta name="DC.type" content="Dataset" />
-		<meta name="DC.rights" content="CC0 1.0 Universal (Public Domain)" />
-		<meta name="DC.license" content={LICENSE_URL} />
+		{!hideLicense && <meta name="DC.rights" content="CC0 1.0 Universal (Public Domain)" />}
+		{!hideLicense && <meta name="DC.license" content={LICENSE_URL} />}
 		{keywords.map((s) => <meta name="DC.subject" content={s} />)}
 		{temporalCoverage && <meta name="DC.coverage" content={temporalCoverage} />}
 		{spatialCoverage && <meta name="DC.spatial" content={spatialCoverage} />}
@@ -247,7 +249,7 @@ const metadata = [
 				)
 			}
 
-			<!-- Dataset properties. Always rendered: publisher and licence are constants. -->
+			<!-- Dataset properties. Always rendered: publisher is a constant. -->
 			{
 				(
 					<section class="mb-12">
@@ -268,18 +270,20 @@ const metadata = [
 										<a href={MLAB_CREATOR.url}>Measurement Lab</a>
 									</dd>
 								</div>
-								<div>
-									<dt class="mb-1 text-base text-neutral-500">License</dt>
-									<dd class="text-lg font-medium">
-										<a
-											href={LICENSE_URL}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											CC0 1.0 Universal
-										</a>
-									</dd>
-								</div>
+								{!hideLicense && (
+									<div>
+										<dt class="mb-1 text-base text-neutral-500">License</dt>
+										<dd class="text-lg font-medium">
+											<a
+												href={LICENSE_URL}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												CC0 1.0 Universal
+											</a>
+										</dd>
+									</div>
+								)}
 								{testRef && (
 									<div>
 										<dt class="mb-1 text-base text-neutral-500">Source test</dt>
@@ -329,11 +333,18 @@ const metadata = [
 			<section class="mb-12">
 				<h2 class="mb-6 text-2xl font-bold">Citing this dataset</h2>
 				<p class="mb-4">
-					M-Lab data is released without restriction under a <a
-						href={LICENSE_URL}
-						target="_blank"
-						rel="noopener noreferrer">Creative Commons Zero waiver</a
-					>. Please cite this dataset as:
+					{
+						!hideLicense && (
+							<Fragment>
+								M-Lab data is released without restriction under a <a
+									href={LICENSE_URL}
+									target="_blank"
+									rel="noopener noreferrer">Creative Commons Zero waiver</a
+								>.
+							</Fragment>
+						)
+					}
+					Please cite this dataset as:
 				</p>
 
 				<p class="mb-6 border-l-4 border-neutral-300 pl-4">
