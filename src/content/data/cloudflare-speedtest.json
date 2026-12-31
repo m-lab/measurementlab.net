@@ -2,7 +2,7 @@
   "id": "cloudflare-speedtest",
   "title": "Cloudflare Speed Test Dataset",
   "status": "draft",
-  "description": "The Cloudflare speed test dataset contains the results of tests that users run at speed.cloudflare.com. Each result includes download and upload speed, latency, jitter, and packet loss, as well as the Aggregated Internet Measurement (AIM) scores, which rate how well a connection suits streaming, gaming, and video calls. The tests are run by Cloudflare, against Cloudflare's network, and do not use M-Lab servers.",
+  "description": "The Cloudflare speed test dataset contains the results of tests that users run at speed.cloudflare.com. Each result includes download and upload speed, latency, jitter, and packet loss, as well as the Aggregated Internet Measurement (AIM) scores, which rate how well a connection suits streaming, gaming, and video calls. The tests are run by Cloudflare, against Cloudflare's network, and do not use M-Lab servers. The data is released under the CC BY-NC 4.0 license.",
   "category": "partner-data",
   "relatedDatasets": [
     "ndt"
@@ -10,6 +10,7 @@
   "temporalCoverageStart": "2022-06",
   "temporalCoverageEnd": "present",
   "spatialCoverage": "Global",
+  "hideLicense": true,
   "updateFrequency": "continuous",
   "accessPoints": [
     {
@@ -21,6 +22,10 @@
     }
   ],
   "documentationLinks": [
+    {
+      "label": "License: CC BY-NC 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
     {
       "label": "Cloudflare Speed Test Dataset: access, example query, and schema",
       "url": "/kb/cloudflare-speedtest-dataset"
