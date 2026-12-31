@@ -10,6 +10,7 @@
   "temporalCoverageStart": "2022-06",
   "temporalCoverageEnd": "present",
   "spatialCoverage": "Global",
+  "updateFrequency": "continuous",
   "accessPoints": [
     {
       "label": "BigQuery",
